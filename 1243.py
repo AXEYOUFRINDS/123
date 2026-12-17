@@ -87,3 +87,39 @@ P1 = Player("Qwerty123", 50, 1000, 0.4, 2, [I1, I2], 19, 300)
 P2 = Player("Admin", 10000, 100000, 1.0, 100, [I1, I2, I3], 1000000, 100000000)
 
 
+enemy = M1
+
+while P1.hp > 0 and enemy.hp > 0:
+    print(f"\nИгрок: {P1.name}. Здоровья: {P1.hp}")
+    print(f"\nВаш Противник: {enemy.name}. Здоровья: {enemy.hp}HP, Урон {enemy.damage}")
+    print(f"\n1. Атаковать")
+    print("2. Полечиться")
+    print("3. Статы")
+    print("0. Выйти")
+
+    choice = input("Выберите действие: ")
+
+    if choice == "1":
+        P1.attack(enemy)
+        print(f"\nВы атаковали {enemy.name}! Осталось здоровья: {enemy.hp}HP")
+        if enemy.hp > 0:
+            enemy.attack(P1)
+            print(f"{enemy.name} бьет в ответ! У вас осталось: {P1.hp}HP!")
+    elif choice == "2":
+        P1.healing()
+        print(f"\nВы полечились! Ваше здоровье: {P1.hp}HP")
+    elif choice == "3":
+        print(P1)
+    elif choice == "0":
+        print("\nВыход из игры.")
+        break
+    else: 
+        raise ValueError("Неверный выбор, введите 0, 1, 2 или 3.")
+
+
+    if enemy.hp <= 0:
+        loot = enemy.dropsystem()
+        P1.inventory.extend(loot)
+        print(f"\nВы выиграли! Выпало: {loot}")
+    elif P1.hp <= 0:
+        print("\nВы проиграли!")
