@@ -49,16 +49,20 @@ class Monster(Character):
         return f"{super().__str__()}. Опыт: {self.EX}. Крит: x{self.crit}. Шанс крита: {self.chancecrit}. Предметы которые могут выпасть: {self.drop}"
 
 class Player(Character):
-    def __init__(self, name, hp, chancecrit, crit, inventory, lvl, heal):
+    def __init__(self, name, hp, chancecrit, crit, inventory, lvl, heal, weapon=None):
         super().__init__(name, hp)
         self.chancecrit = chancecrit
         self.crit = crit
         self.inventory = inventory
         self.lvl = lvl
         self.heal = heal
+        self.weapon = weapon
 
+    def equip(self, item):
+        self.weapon = item
+    
     def attack(self, target):
-        damage = self.damage
+        damage = self.weapon.damage if self.weapon else 0
         if random.random() < self.chancecrit:
             damage *= self.crit
         target.hp -= damage
@@ -89,9 +93,10 @@ P2 = Player("Admin", 100000, 1.0, 100, [I1, I2, I3], 1000000, 100000000)
 
 
 enemy = M1
+igrok = P1
 
-while P1.hp > 0 and enemy.hp > 0:
-    print(f"\nИгрок: {P1.name}. Здоровья: {P1.hp}")
+while igrok.hp > 0 and enemy.hp > 0:
+    print(f"\nИгрок: {igrok.name}. Здоровья: {igrok.hp}")
     print(f"\nВаш Противник: {enemy.name}. Здоровья: {enemy.hp}HP, Урон {enemy.damage}")
     print(f"\n1. Атаковать")
     print("2. Полечиться")
@@ -105,10 +110,10 @@ while P1.hp > 0 and enemy.hp > 0:
         print(f"\nВы атаковали {enemy.name}! Осталось здоровья: {enemy.hp}HP")
         if enemy.hp > 0:
             enemy.attack(P1)
-            print(f"{enemy.name} бьет в ответ! У вас осталось: {P1.hp}HP!")
+            print(f"{enemy.name} бьет в ответ! У вас осталось: {igrok.hp}HP!")
     elif choice == "2":
         P1.healing()
-        print(f"\nВы полечились! Ваше здоровье: {P1.hp}HP")
+        print(f"\nВы полечились! Ваше здоровье: {igrok.hp}HP")
     elif choice == "3":
         print(P1)
     elif choice == "0":
@@ -120,7 +125,7 @@ while P1.hp > 0 and enemy.hp > 0:
 
     if enemy.hp <= 0:
         loot = enemy.dropsystem()
-        P1.inventory.extend(loot)
+        igrok.inventory.extend(loot)
         print(f"\nВы выиграли! Выпало: {loot}")
-    elif P1.hp <= 0:
+    elif igrok.hp <= 0:
         print("\nВы проиграли!")
