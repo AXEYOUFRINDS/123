@@ -115,7 +115,7 @@ while P1.hp > 0 and enemy.hp > 0:
         print("\nВыход из игры.")
         break
     else: 
-        raise ValueError("Неверный выбор, введите 0, 1, 2 или 3.")
+        print("Неверный выбор, введите 0, 1, 2 или 3.")
 
 
     if enemy.hp <= 0:
