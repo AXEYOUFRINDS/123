@@ -1,10 +1,11 @@
 import random
 
 class Item:
-    def __init__(self, name, value, chance):
+    def __init__(self, name, value, chance, damage):
         self.name = name
         self.value = value
         self.chance = chance
+        self.damage = damage
 
     def __repr__(self):
         return self.name
@@ -48,8 +49,8 @@ class Monster(Character):
         return f"{super().__str__()}. Опыт: {self.EX}. Крит: x{self.crit}. Шанс крита: {self.chancecrit}. Предметы которые могут выпасть: {self.drop}"
 
 class Player(Character):
-    def __init__(self, name, damage, hp, chancecrit, crit, inventory, lvl, heal):
-        super().__init__(name, damage, hp)
+    def __init__(self, name, hp, chancecrit, crit, inventory, lvl, heal):
+        super().__init__(name, hp)
         self.chancecrit = chancecrit
         self.crit = crit
         self.inventory = inventory
